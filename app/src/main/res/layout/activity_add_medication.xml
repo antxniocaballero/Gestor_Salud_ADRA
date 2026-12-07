@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Contenedor raíz con scroll para aprovechar todo el alto de la pantalla y respetar la barra de estado -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/add_med_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ios_bg_light"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true"
+    tools:context=".ui.patient.AddMedicationActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Botón accesible para volver a la pantalla anterior -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/add_med_back_button"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:text="← Volver"
+            android:textColor="@color/ios_blue_primary"
+            android:textSize="16sp"
+            app:cornerRadius="14dp"
+            app:strokeColor="@color/ios_blue_primary"
+            app:strokeWidth="1dp" />
+
+        <!-- Título principal de la pantalla -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Registrar toma"
+            android:textColor="@color/ios_navy_text"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <!-- Subtítulo descriptivo sin punto final -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Añade un nuevo tratamiento y programa sus avisos"
+            android:textColor="@color/ios_gray_text"
+            android:textSize="16sp" />
+
+        <!-- Tarjeta blanca redondeada estilo iOS que agrupa el formulario -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            app:cardBackgroundColor="@color/ios_card_white"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="2dp"
+            app:strokeColor="@color/ios_card_border"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <!-- Campo de texto para el nombre del medicamento -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/input_name_layout"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/medicine_name_hint"
+                    app:boxCornerRadiusBottomEnd="14dp"
+                    app:boxCornerRadiusBottomStart="14dp"
+                    app:boxCornerRadiusTopEnd="14dp"
+                    app:boxCornerRadiusTopStart="14dp"
+                    app:errorEnabled="true">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/input_name"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="text"
+                        android:maxLines="1"
+                        android:textColor="@color/ios_navy_text"
+                        android:textSize="16sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Campo de texto para indicar la dosis -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/input_dose_layout"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:hint="@string/dose_hint"
+                    app:boxCornerRadiusBottomEnd="14dp"
+                    app:boxCornerRadiusBottomStart="14dp"
+                    app:boxCornerRadiusTopEnd="14dp"
+                    app:boxCornerRadiusTopStart="14dp"
+                    app:errorEnabled="true">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/input_dose"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="text"
+                        android:maxLines="1"
+                        android:text="1 comprimido"
+                        android:textColor="@color/ios_navy_text"
+                        android:textSize="16sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Sección para añadir una o varias horas de toma en el mismo día -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Horas de toma en el día"
+                    android:textColor="@color/ios_navy_text"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <!-- Contenedor donde se muestran dinámicamente las horas añadidas -->
+                <LinearLayout
+                    android:id="@+id/hours_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="vertical" />
+
+                <!-- Botón redondeado para abrir el selector de hora y añadir otra toma diaria -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/time_picker_button"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:backgroundTint="@color/ios_blue_soft"
+                    android:minHeight="52dp"
+                    android:text="+ Añadir hora (09:00)"
+                    android:textColor="@color/ios_blue_primary"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    app:cornerRadius="14dp"
+                    app:strokeColor="@color/ios_blue_primary"
+                    app:strokeWidth="1dp" />
+
+                <!-- Selector de días de la semana para tomas periódicas -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Días de la semana (Programación periódica)"
+                    android:textColor="@color/ios_navy_text"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <!-- Fila con los 7 botones redondeados de lunes a domingo -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <TextView android:id="@+id/chip_l" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/ios_segment_selected" android:gravity="center" android:text="L" android:textColor="@color/ios_blue_primary" android:textSize="14sp" android:textStyle="bold" android:clickable="true" android:focusable="true" />
+                    <TextView android:id="@+id/chip_m" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/ios_segment_selected" android:gravity="center" android:text="M" android:textColor="@color/ios_blue_primary" android:textSize="14sp" android:textStyle="bold" android:clickable="true" android:focusable="true" />
+                    <TextView android:id="@+id/chip_x" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/ios_segment_selected" android:gravity="center" android:text="X" android:textColor="@color/ios_blue_primary" android:textSize="14sp" android:textStyle="bold" android:clickable="true" android:focusable="true" />
+                    <TextView android:id="@+id/chip_j" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/ios_segment_selected" android:gravity="center" android:text="J" android:textColor="@color/ios_blue_primary" android:textSize="14sp" android:textStyle="bold" android:clickable="true" android:focusable="true" />
+                    <TextView android:id="@+id/chip_v" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/ios_segment_selected" android:gravity="center" android:text="V" android:textColor="@color/ios_blue_primary" android:textSize="14sp" android:textStyle="bold" android:clickable="true" android:focusable="true" />
+                    <TextView android:id="@+id/chip_s" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/ios_segment_selected" android:gravity="center" android:text="S" android:textColor="@color/ios_blue_primary" android:textSize="14sp" android:textStyle="bold" android:clickable="true" android:focusable="true" />
+                    <TextView android:id="@+id/chip_d" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/ios_segment_selected" android:gravity="center" android:text="D" android:textColor="@color/ios_blue_primary" android:textSize="14sp" android:textStyle="bold" android:clickable="true" android:focusable="true" />
+                </LinearLayout>
+
+                <!-- Campo numérico para indicar las semanas de duración -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/input_weeks_layout"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:hint="Duración en semanas (ej. 4)"
+                    app:boxCornerRadiusBottomEnd="14dp"
+                    app:boxCornerRadiusBottomStart="14dp"
+                    app:boxCornerRadiusTopEnd="14dp"
+                    app:boxCornerRadiusTopStart="14dp"
+                    app:errorEnabled="true">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/input_weeks"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="number"
+                        android:maxLines="1"
+                        android:text="4"
+                        android:textColor="@color/ios_navy_text"
+                        android:textSize="16sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Espaciador flexible para empujar el botón principal hacia la zona inferior -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- Botón principal azul sólido con texto blanco para guardar la pauta -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/save_med_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:backgroundTint="@color/ios_blue_primary"
+            android:minHeight="58dp"
+            android:text="Guardar toma"
+            android:textColor="@color/ios_card_white"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:cornerRadius="18dp" />
+
+    </LinearLayout>
+</ScrollView>

@@ -1,6 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="adra_background">#F8F9FA</color>
-    <color name="adra_navy">#17324D</color>
-    <color name="adra_text_secondary">#465565</color>
-    <color name="adra_blue">#245A81</color>
+    <!-- iOS Health / Apple Health Aesthetic Palette -->
+    <color name="ios_bg_light">#F2F5F9</color>
+    <color name="ios_card_white">#FFFFFF</color>
+    <color name="ios_card_border">#CBD5E1</color>
+    <color name="ios_blue_primary">#007AFF</color>
+    <color name="ios_navy_text">#0F172A</color>
+    <color name="ios_blue_soft">#EBF5FF</color>
+    <color name="ios_gray_text">#64748B</color>
+    <color name="ios_gray_bg">#E2E8F0</color>
+    <color name="ios_divider">#CBD5E1</color>
+
+    <color name="cima_green">#10B981</color>
+    <color name="cima_green_soft">#ECFDF5</color>
+    <color name="ios_red">#EF4444</color>
+    <color name="ios_red_soft">#FEF2F2</color>
+    <color name="ios_red_text">#DC2626</color>
+
+    <!-- Clinical Status Colors -->
+    <color name="status_taken">#10B981</color>
+    <color name="status_pending">#007AFF</color>
+    <color name="status_alert">#EF4444</color>
+    <color name="status_omitted">#64748B</color>
+
+    <!-- Legacy mappings for compatibility -->
+    <color name="adra_background">#F2F5F9</color>
+    <color name="adra_navy">#0F172A</color>
+    <color name="adra_text_secondary">#64748B</color>
+    <color name="adra_blue">#007AFF</color>
+    <color name="adra_success">#10B981</color>
+    <color name="adra_warning">#007AFF</color>
+    <color name="adra_error">#EF4444</color>
+    <color name="adra_surface">#FFFFFF</color>
 </resources>

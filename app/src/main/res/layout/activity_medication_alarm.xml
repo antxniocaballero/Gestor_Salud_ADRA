@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Contenedor raíz con scroll para aprovechar toda la pantalla y respetar la barra de estado -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/alarm_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ios_bg_light"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true"
+    tools:context=".ui.patient.MedicationAlarmActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Botón accesible en azul para cancelar o volver a la pantalla anterior -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/alarm_cancel_button"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="start"
+            android:minHeight="48dp"
+            android:text="← Volver"
+            android:textColor="@color/ios_blue_primary"
+            android:textSize="16sp"
+            app:cornerRadius="14dp"
+            app:strokeColor="@color/ios_blue_primary"
+            app:strokeWidth="1dp" />
+
+        <!-- Reloj gigante estilo alarma de iOS -->
+        <TextView
+            android:id="@+id/alarm_giant_clock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="14:00"
+            android:textColor="@color/ios_navy_text"
+            android:textSize="56sp"
+            android:textStyle="bold" />
+
+        <!-- Título llamativo que indica que es la hora de la toma -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/alarm_screen_title"
+            android:textColor="@color/ios_blue_primary"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <!-- Tarjeta blanca redondeada con el nombre y dosis del medicamento -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            app:cardBackgroundColor="@color/ios_card_white"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="2dp"
+            app:strokeColor="@color/ios_card_border"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="28dp">
+
+                <!-- Nombre del fármaco que toca tomar -->
+                <TextView
+                    android:id="@+id/alarm_medicine_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="@string/alarm_medicine_name"
+                    android:textColor="@color/ios_navy_text"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <!-- Hora y dosis detallada -->
+                <TextView
+                    android:id="@+id/alarm_medicine_time"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center"
+                    android:text="@string/alarm_medicine_time"
+                    android:textColor="@color/ios_gray_text"
+                    android:textSize="16sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Espaciador flexible para distribuir los botones hacia la zona inferior -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- Botón principal azul sólido con letras blancas para confirmar la toma -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/alarm_taken_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:backgroundTint="@color/ios_blue_primary"
+            android:minHeight="58dp"
+            android:text="@string/alarm_taken_action"
+            android:textColor="@color/ios_card_white"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:cornerRadius="18dp" />
+
+        <!-- Botón secundario redondeado en azul para posponer la alarma -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/alarm_snooze_button"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="@color/ios_card_white"
+            android:minHeight="58dp"
+            android:text="@string/alarm_snooze_action"
+            android:textColor="@color/ios_blue_primary"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:cornerRadius="18dp"
+            app:strokeColor="@color/ios_blue_primary"
+            app:strokeWidth="1.5dp" />
+
+        <!-- Botón redondeado en azul suave para marcar la toma como omitida -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/alarm_omitted_button"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="@color/ios_blue_soft"
+            android:minHeight="58dp"
+            android:text="@string/alarm_omitted_action"
+            android:textColor="@color/ios_blue_primary"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:cornerRadius="18dp"
+            app:strokeColor="@color/ios_blue_primary"
+            app:strokeWidth="1.5dp" />
+    </LinearLayout>
+</ScrollView>

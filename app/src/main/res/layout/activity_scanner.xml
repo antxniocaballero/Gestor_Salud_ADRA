@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Contenedor raíz con scroll para aprovechar toda la pantalla y respetar la barra de estado -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/scanner_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ios_bg_light"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true"
+    tools:context=".ui.patient.ScannerActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- Botón accesible en azul para volver a la pantalla anterior -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/scanner_back_button"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:text="← Volver"
+            android:textColor="@color/ios_blue_primary"
+            android:textSize="16sp"
+            app:cornerRadius="14dp"
+            app:strokeColor="@color/ios_blue_primary"
+            app:strokeWidth="1dp" />
+
+        <!-- Título principal de la pantalla de escaneo -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/barcode_title"
+            android:textColor="@color/ios_navy_text"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <!-- Instrucciones breves para el usuario -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/barcode_message"
+            android:textColor="@color/ios_gray_text"
+            android:textSize="16sp" />
+
+        <!-- Tarjeta limpia sin iconos que simula el visor de cámara para códigos de barras -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="180dp"
+            android:layout_marginTop="24dp"
+            app:cardBackgroundColor="@color/ios_card_white"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="1dp"
+            app:strokeColor="@color/ios_card_border"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Visor de Cámara CIMA"
+                    android:textColor="@color/ios_navy_text"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Enfoque el código de barras del medicamento"
+                    android:textColor="@color/ios_gray_text"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Botón redondeado en azul para activar la lectura del código -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/simulate_scan_button"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:backgroundTint="@color/ios_card_white"
+            android:minHeight="58dp"
+            android:text="@string/simulate_scan_action"
+            android:textColor="@color/ios_blue_primary"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:cornerRadius="18dp"
+            app:strokeColor="@color/ios_blue_primary"
+            app:strokeWidth="1.5dp" />
+
+        <!-- Etiqueta para la búsqueda manual alternativa -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="O introduzca el código manualmente:"
+            android:textColor="@color/ios_navy_text"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <!-- Campo redondeado para escribir el Código Nacional (CN) -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/manual_cn_input_layout"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="@string/manual_cn_hint"
+            app:boxCornerRadiusBottomEnd="14dp"
+            app:boxCornerRadiusBottomStart="14dp"
+            app:boxCornerRadiusTopEnd="14dp"
+            app:boxCornerRadiusTopStart="14dp"
+            app:errorEnabled="true">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/manual_cn_input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="number"
+                android:maxLines="1"
+                android:textColor="@color/ios_navy_text"
+                android:textSize="16sp" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Espaciador flexible para empujar el botón principal hacia abajo -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- Botón principal azul sólido con texto blanco para consultar en CIMA -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/search_cima_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:backgroundTint="@color/ios_blue_primary"
+            android:minHeight="58dp"
+            android:text="@string/search_cima_action"
+            android:textColor="@color/ios_card_white"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:cornerRadius="18dp" />
+    </LinearLayout>
+</ScrollView>

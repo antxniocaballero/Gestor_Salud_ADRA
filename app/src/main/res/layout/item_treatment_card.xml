@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tarjeta blanca redondeada estilo iOS para mostrar cada toma del calendario -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    app:cardBackgroundColor="@color/ios_card_white"
+    app:cardCornerRadius="22dp"
+    app:cardElevation="1dp"
+    app:strokeColor="@color/ios_card_border"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <!-- Fila superior con hora y nombre del medicamento -->
+        <TextView
+            android:id="@+id/item_med_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="08:00 - Enalapril · 1 comprimido"
+            android:textColor="@color/ios_navy_text"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <!-- Estado limpio sin emojis y forma farmacéutica -->
+        <TextView
+            android:id="@+id/item_med_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Estado: PENDIENTE"
+            android:textColor="@color/ios_blue_primary"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <!-- Fila inferior con botones redondeados para confirmar, editar o eliminar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <!-- Botón azul sólido para marcar la toma como realizada -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_item_take"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:backgroundTint="@color/ios_blue_primary"
+                android:minHeight="48dp"
+                android:text="Tomada"
+                android:textColor="@color/ios_card_white"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:cornerRadius="14dp" />
+
+            <!-- Botón azul con borde para modificar hora o dosis -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_item_edit"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:minHeight="48dp"
+                android:text="Editar"
+                android:textColor="@color/ios_blue_primary"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:cornerRadius="14dp"
+                app:strokeColor="@color/ios_blue_primary"
+                app:strokeWidth="1.5dp" />
+
+            <!-- Botón azul suave para borrar la toma con confirmación -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_item_delete"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:backgroundTint="@color/ios_blue_soft"
+                android:minHeight="48dp"
+                android:text="Eliminar"
+                android:textColor="@color/ios_blue_primary"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:cornerRadius="14dp"
+                app:strokeColor="@color/ios_blue_primary"
+                app:strokeWidth="1dp" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

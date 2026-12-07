@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Contenedor principal del calendario con ajuste automático a la barra de estado -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/calendar_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ios_bg_light"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <!-- Botón superior en azul para volver al menú principal -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/back_home_button"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:text="← Volver"
+        android:textColor="@color/ios_blue_primary"
+        android:textSize="16sp"
+        app:cornerRadius="14dp"
+        app:strokeColor="@color/ios_blue_primary"
+        app:strokeWidth="1dp" />
+
+    <!-- Cabecera para cambiar de mes con flechas laterales en azul -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/previous_month_button"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:minHeight="48dp"
+            android:text="‹"
+            android:textColor="@color/ios_blue_primary"
+            android:textSize="22sp" />
+
+        <TextView
+            android:id="@+id/calendar_month"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:textColor="@color/ios_navy_text"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            tools:text="Diciembre 2026" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/next_month_button"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:minHeight="48dp"
+            android:text="›"
+            android:textColor="@color/ios_blue_primary"
+            android:textSize="22sp" />
+    </LinearLayout>
+
+    <!-- Tira semanal interactiva de lunes a domingo con selección redondeada -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <TextView android:id="@+id/day_l" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:layout_margin="2dp" android:background="@drawable/ios_segment_selected" android:gravity="center" android:text="L" android:textColor="@color/ios_blue_primary" android:textSize="14sp" android:textStyle="bold" android:clickable="true" android:focusable="true" />
+        <TextView android:id="@+id/day_m" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:layout_margin="2dp" android:background="@android:color/transparent" android:gravity="center" android:text="M" android:textColor="@color/ios_gray_text" android:textSize="14sp" android:clickable="true" android:focusable="true" />
+        <TextView android:id="@+id/day_x" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:layout_margin="2dp" android:background="@android:color/transparent" android:gravity="center" android:text="X" android:textColor="@color/ios_gray_text" android:textSize="14sp" android:clickable="true" android:focusable="true" />
+        <TextView android:id="@+id/day_j" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:layout_margin="2dp" android:background="@android:color/transparent" android:gravity="center" android:text="J" android:textColor="@color/ios_gray_text" android:textSize="14sp" android:clickable="true" android:focusable="true" />
+        <TextView android:id="@+id/day_v" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:layout_margin="2dp" android:background="@android:color/transparent" android:gravity="center" android:text="V" android:textColor="@color/ios_gray_text" android:textSize="14sp" android:clickable="true" android:focusable="true" />
+        <TextView android:id="@+id/day_s" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:layout_margin="2dp" android:background="@android:color/transparent" android:gravity="center" android:text="S" android:textColor="@color/ios_gray_text" android:textSize="14sp" android:clickable="true" android:focusable="true" />
+        <TextView android:id="@+id/day_d" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:layout_margin="2dp" android:background="@android:color/transparent" android:gravity="center" android:text="D" android:textColor="@color/ios_gray_text" android:textSize="14sp" android:clickable="true" android:focusable="true" />
+    </LinearLayout>
+
+    <!-- Fecha completa correspondiente al día elegido -->
+    <TextView
+        android:id="@+id/calendar_date"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:textColor="@color/ios_navy_text"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <!-- Mensaje informativo cuando no existen tomas programadas en el día -->
+    <TextView
+        android:id="@+id/calendar_empty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:gravity="center"
+        android:text="No hay tomas programadas para este día"
+        android:textColor="@color/ios_gray_text"
+        android:textSize="16sp"
+        android:visibility="gone" />
+
+    <!-- Zona desplazable donde se cargan dinámicamente las tarjetas de cada toma -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:id="@+id/treatment_list"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </ScrollView>
+
+    <!-- Botón principal azul sólido con texto blanco para registrar una nueva toma -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/add_treatment_calendar_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:backgroundTint="@color/ios_blue_primary"
+        android:minHeight="58dp"
+        android:text="@string/add_medicine_action"
+        android:textColor="@color/ios_card_white"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:cornerRadius="18dp" />
+</LinearLayout>

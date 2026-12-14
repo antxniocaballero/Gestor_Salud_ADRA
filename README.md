@@ -14,7 +14,6 @@ Aplicación móvil nativa para Android desarrollada en Java y XML enfocada en el
 
 ## Diseño e interfaz
 
-* **Estética limpia tipo iOS:** tarjetas blancas con esquinas redondeadas, fondo claro de alto contraste y jerarquía visual pensada para personas mayores o con poca experiencia tecnológica
 * **Paleta de colores coherente:** todos los botones de navegación y acción utilizan tonos azules, reservando únicamente el rojo para el botón de cerrar sesión
 * **Cero iconos innecesarios:** interfaz basada en tipografía clara, botones amplios y texto directo sin iconos ni emojis que distraigan o recarguen la pantalla
 
